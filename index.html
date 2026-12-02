@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fair Trial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday wellness app, warm and honest, polished like a shipped product
+   IDEA a phone app for the first 84 days of a hair product: rings like Flo, tap-to-log like Duolingo, stories like Instagram
+   PICTURE the Fair Trial rings: outer = time given, inner = consistency, Day N in the middle
+   COLOUR warm white ground, berry pink primary, blush and lavender support, ink near-black (swap the 4 brand tokens below)
+   TYPE Outfit throughout, heavy weights for numbers
+   LAYOUT desktop: reviewer panel left, phone right; phone: full-screen app with bottom tab bar */
+:root{
+  /* Brand tokens: swap these four to match the exact Be Bodywise palette */
+  --brand:#d6336c; --brand-2:#8e5bd9; --blush:#ffe4ec; --lav:#efe8ff;
+  color-scheme:light dark;
+  --bg:light-dark(#fff8f6,#160f14); --card:light-dark(#ffffff,#21171e); --ink:light-dark(#1d1419,#f7eef2); --soft:light-dark(#7a6670,#bba5b0);
+  --line:light-dark(#f1e3e8,#33252e); --blush2:light-dark(var(--blush),#3a2330); --lav2:light-dark(var(--lav),#2b2340);
+  --ok:light-dark(#178a55,#5fd49b); --okbg:light-dark(#e3f6ec,#183428); --amb:light-dark(#b7600c,#f6b25e); --ambbg:light-dark(#fff1dc,#3a2a14);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:8px}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1}
+p{margin:0}
+.stage{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:56px;max-width:1120px;margin:0 auto;padding:36px max(4vw,16px);align-items:center}
+.panel h1{font-size:44px;font-weight:800}
+.panel h1 span{display:block;font-size:18px;font-weight:600;color:var(--brand);letter-spacing:0;margin-bottom:12px}
+.panel .lead{font-size:18px;color:var(--soft);margin:14px 0 22px;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.fact b{display:block;font-size:30px;font-weight:800;color:var(--brand);line-height:1}
+.fact span{font-size:13.5px;color:var(--soft);display:block;margin-top:6px}
+.map{display:grid;gap:10px}
+.map div{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:center;font-size:14.5px}
+.map i{font-style:normal;color:var(--soft);font-size:13.5px}
+.map svg{width:20px;height:20px;color:var(--brand)}
+.try{margin-top:22px;background:var(--lav2);border-radius:18px;padding:16px 18px;font-size:15px}
+.try b{display:block;margin-bottom:4px}
+.fine{font-size:12.5px;color:var(--soft);margin-top:18px}
+.phone{width:410px;height:min(860px,calc(100svh - 48px));border-radius:46px;background:var(--bg);box-shadow:0 0 0 10px #1d1419,0 30px 80px -20px rgba(120,30,60,.45);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.app{display:flex;flex-direction:column;height:100%;position:relative}
+.top{flex:none;padding:18px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hello{font-size:14px;color:var(--soft)}
+.hello b{display:block;color:var(--ink);font-size:20px;font-weight:700}
+.ibtn{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.ibtn svg{width:20px;height:20px}
+.demo{flex:none;margin:0 16px 6px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 12px;display:flex;align-items:center;gap:10px;font-size:13px}
+.demo input{flex:1;accent-color:var(--brand)}
+.demo b{min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
+.demo button{font-size:13px;text-decoration:underline;color:var(--bg);min-height:32px;padding:0 4px}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 16px 24px;scroll-behavior:smooth}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px))}
+.tabs a{display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--soft);text-decoration:none;padding:6px 0;border-radius:12px}
+.tabs a svg{width:24px;height:24px}
+.tabs a.on{color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--blush2);color:var(--brand);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
+.hero{position:relative;display:grid;place-items:center;padding:6px 0 0}
+.rings{width:250px;height:250px}
+.rings circle{fill:none;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.center small{font-size:13px;color:var(--soft);font-weight:500}
+.center b{font-size:58px;font-weight:800;line-height:.95;letter-spacing:-.03em}
+.keys{display:flex;justify-content:center;gap:18px;margin-top:6px;font-size:14px}
+.keys span{display:flex;align-items:center;gap:7px}
+.keys i{width:10px;height:10px;border-radius:50%}
+.cta{margin-top:16px;width:100%;min-height:62px;border-radius:99px;background:var(--brand);color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px -10px var(--brand);transition:transform .15s,background .3s}
+.cta:active{transform:scale(.97)}
+.cta.done{background:var(--okbg);color:var(--ok);box-shadow:none}
+.cta svg{width:24px;height:24px}
+.cta small{display:block;font-size:13px;font-weight:500;opacity:.9}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}
+.week span{font-size:12px;color:var(--soft);font-weight:600}
+.week em{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:var(--brand-2);height:14px;margin-top:2px}
+.wds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
+.wd{min-height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.wd.on{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.wash{display:flex;gap:12px;align-items:flex-start;background:var(--lav2);border-radius:20px;padding:14px 16px;margin-top:14px;font-size:14.5px}
+.wash .ico{flex:none;width:38px;height:38px;border-radius:50%;background:var(--brand-2);color:#fff;display:grid;place-items:center}
+.wash .ico svg{width:20px;height:20px}
+.wash b{display:block;font-size:15.5px}
+.cell.br{background:repeating-linear-gradient(45deg,var(--lav2) 0 5px,transparent 5px 9px);border:1px solid var(--lav2)}
+.dot.br{background:repeating-linear-gradient(45deg,var(--lav2) 0 5px,transparent 5px 9px)}
+.cl{display:grid;gap:0;margin-top:8px}
+.cl div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cl div:last-child{border-bottom:0}
+.cl .tk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blush2);color:var(--soft)}
+.cl .tk.y{background:var(--ok);color:#fff}
+.cl .tk svg{width:16px;height:16px}
+.cl b{display:block;font-size:15.5px}
+.cl small{display:block;font-size:13.5px;color:var(--soft);margin-top:2px}
+.cl em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--brand-2);margin-left:6px}
+.sumline{margin-top:10px;font-size:14px;font-weight:600}
+.faq div{padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.faq div:last-child{border-bottom:0}
+.faq b{display:block;font-size:15px;margin-bottom:2px}
+.linkbtn{color:var(--brand-2);font-weight:700;font-size:14.5px;min-height:40px;margin-top:6px}
+.paused{margin-top:16px;border-radius:24px;background:var(--lav2);padding:18px;text-align:center}
+.paused b{display:block;font-size:19px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.chips button.on{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.fb{margin-top:18px;border-left:3px solid var(--brand);padding:4px 0 4px 14px;font-size:15px}
+.fb b{display:block;font-size:13px;color:var(--brand);margin-bottom:2px}
+.dot{width:36px;height:36px;margin:4px auto 0;border-radius:50%;display:grid;place-items:center;background:var(--blush2);color:transparent}
+.dot.t{background:var(--brand);color:#fff}
+.dot.today{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--brand)}
+.dot.fu{background:transparent;border:1.5px dashed var(--line)}
+.dot svg{width:16px;height:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.h{font-size:19px;font-weight:700}
+.sub{font-size:14px;color:var(--soft)}
+.verdict{display:flex;gap:14px;align-items:flex-start;border-radius:22px;padding:16px;margin-top:14px;text-decoration:none;color:inherit}
+.verdict .ico{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.verdict .ico svg{width:22px;height:22px}
+.v-wait{background:var(--lav2)}.v-wait .ico{background:var(--brand-2)}
+.v-low{background:var(--ambbg)}.v-low .ico{background:var(--amb)}
+.v-good{background:var(--okbg)}.v-good .ico{background:var(--ok)}
+.verdict b{display:block;font-size:16.5px;line-height:1.25}
+.verdict p{font-size:14px;color:var(--soft);margin-top:3px}
+.nudge{background:var(--blush2);border-radius:20px;padding:14px 16px;margin-top:14px;font-size:14.5px}
+.nudge b{color:var(--brand)}
+.story-peek{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:inherit}
+.story-peek .art{width:76px;height:96px;border-radius:16px;overflow:hidden}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:center}
+.grow b{font-size:34px;font-weight:800;color:var(--brand);line-height:1}
+.grow svg{width:64px;height:110px}
+.stories{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-top:12px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{scroll-snap-align:start;border-radius:28px;padding:18px;min-height:440px;color:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.segs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.segs i{height:4px;border-radius:9px;background:rgba(255,255,255,.35)}
+.segs i.on{background:#fff}
+.story .art{height:150px;margin:14px -18px 6px}
+.story .art svg{width:100%;height:100%}
+.story h2{font-size:30px;font-weight:800;margin-top:6px}
+.story .when{font-size:14px;opacity:.9;font-weight:600}
+.story p{font-size:15.5px;margin-top:10px;line-height:1.45}
+.story p b{display:block;font-size:12.5px;opacity:.85;font-weight:600}
+.here{position:absolute;top:30px;right:18px;background:#fff;color:var(--brand);border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.snav{display:flex;justify-content:space-between;margin-top:10px}
+.pbtn{min-height:44px;padding:0 18px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
+.cal{display:grid;grid-template-columns:2.6em repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
+.cal .wk{font-size:11.5px;color:var(--soft);align-self:center}
+.cell{aspect-ratio:1;border-radius:9px;background:var(--blush2);font-size:10.5px;color:transparent;position:relative}
+.cell.t{background:var(--brand);color:#fff}
+.cell.fu{background:transparent;border:1px dashed var(--line);cursor:default}
+.cell.today{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--brand)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--soft);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.slot{aspect-ratio:3/4;border-radius:14px;border:1.5px dashed var(--line);position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;font-size:12.5px;color:var(--soft)}
+.slot.has{border:0}
+.slot img,.slot svg.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .cap{position:absolute;left:5px;bottom:5px;background:rgba(0,0,0,.6);color:#fff;border-radius:7px;padding:1px 6px;font-size:11.5px;font-weight:600}
+.slot label{cursor:pointer;color:var(--brand);font-weight:700;display:grid;gap:2px;justify-items:center;padding:6px}
+.slot label svg{width:22px;height:22px}
+.slot input{position:absolute;opacity:0;width:1px;height:1px}
+.ba{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;margin-top:12px;background:#2a1a14}
+.ba .l,.ba .r{position:absolute;inset:0}
+.ba .l{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ba img,.ba svg{width:100%;height:100%;object-fit:cover;display:block}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--x,50%);width:40px;height:40px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);display:grid;place-items:center;color:var(--brand);pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.ba .tag{position:absolute;top:10px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:600}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.spark{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:14px}
+.spark div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:12.5px;color:var(--soft)}
+.spark i{width:100%;max-width:46px;border-radius:12px 12px 6px 6px;background:linear-gradient(var(--brand),var(--brand-2))}
+.spark b{color:var(--ink);font-size:14px}
+.btn{min-height:52px;border-radius:99px;background:var(--brand);color:#fff;font-weight:700;font-size:16px;padding:0 22px;width:100%}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.ev{display:grid;gap:0;margin-top:10px}
+.ev div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ev div:last-child{border-bottom:0}
+.ev b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl{position:relative;height:84px;margin:16px 8px 4px}
+.tl .ln{position:absolute;left:0;right:0;top:42px;height:8px;border-radius:9px;background:var(--blush2)}
+.tl .fill{position:absolute;left:0;top:42px;height:8px;border-radius:9px;background:var(--brand)}
+.tl .pin{position:absolute;top:0;transform:translateX(-50%);font-size:11.5px;font-weight:600;white-space:nowrap;text-align:center;line-height:1.25}
+.tl .pin::after{content:"";display:block;width:3px;height:10px;margin:2px auto 0;background:currentColor;border-radius:2px}
+.tl .pin.bot{top:54px}.tl .pin.bot::after{display:none}
+.tl .pin.bot::before{content:"";display:block;width:0;height:0;margin:0 auto 2px;border:5px solid transparent;border-bottom-color:currentColor;border-top:0}
+.rules div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rules div:last-child{border-bottom:0}
+.rules span:first-child{color:var(--soft)}
+.ob{padding:8px 4px 20px}
+.obbar{height:6px;border-radius:9px;background:var(--blush2);overflow:hidden;margin:4px 0 22px}
+.obbar i{display:block;height:100%;background:var(--brand);border-radius:9px;transition:width .4s}
+.ob h1{font-size:30px;font-weight:800}
+.ob .sub{margin-top:6px}
+.picks{display:grid;gap:10px;margin-top:18px}
+.pick{display:grid;grid-template-columns:64px minmax(0,1fr) 24px;gap:14px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:22px;padding:12px 14px;background:var(--card)}
+.pick.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 6%,var(--card))}
+.pick svg.jar{width:64px;height:64px}
+.pick b{display:block;font-size:17px}
+.pick .rad{width:24px;height:24px;border-radius:50%;border:2px solid var(--line)}
+.pick.on .rad{border:7px solid var(--brand)}
+.fld{display:grid;gap:6px;margin-top:16px;font-weight:600;font-size:15px}
+.fld input{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;min-height:52px;background:var(--card);font-size:16px;font-weight:500}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.obnav{display:grid;gap:10px;margin-top:24px}
+.sample{margin-top:22px;background:var(--lav2);border-radius:20px;padding:14px 16px;font-size:14.5px}
+.sample button{color:var(--brand-2);font-weight:700;margin-top:6px;min-height:40px}
+.sheetw{position:absolute;inset:0;background:rgba(20,10,16,.45);display:none;align-items:flex-end;z-index:20}
+.sheetw.on{display:flex}
+.sheet{background:var(--bg);width:100%;border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));max-height:90%;overflow-y:auto;animation:up .3s ease-out}
+.grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.q{margin-top:16px}
+.q b{display:block;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.opts button{min-height:48px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:700}
+.opts button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);margin-top:4px}
+.toast{position:absolute;left:16px;right:16px;bottom:86px;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;font-size:14px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1;transform:none}
+canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+.mini{font-size:12.5px;color:var(--soft);margin-top:14px;text-align:center}
+@media(max-width:1000px){.stage{display:block;padding:0;height:100%}.panel{display:none}.phone{width:100%;height:100%;border-radius:0;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="panel" aria-label="About this prototype">
+    <h1><span>Mosaic Fellowship Builder Challenge · Part 2</span>Fair Trial: so hair customers stop guessing whether it works</h1>
+    <p class="lead">A 90-day companion for Be Bodywise hair products. It tracks the two things that decide whether a hair product had a fair chance, time and consistency, and turns them into an honest verdict before the customer decides to reorder.</p>
+    <div class="facts">
+      <div class="fact"><b>3 of 4</b><span>hair customers I spoke to couldn't tell if their product was working</span></div>
+      <div class="fact"><b>2 of 4</b><span>struggled to stay consistent with daily use</span></div>
+      <div class="fact"><b>2 of 4</b><span>started doubting whether to buy again</span></div>
+    </div>
+    <div class="map" id="map"></div>
+    <div class="fb"><b>Tested with customers</b>I showed Fair Trial to 3 of the hair customers I interviewed. All three liked it, especially the tracking. Two asked for help planning around their hair-wash routine, so wash days are now part of the routine: a natural cue for applying the product and for consistent progress photos.</div>
+    <div class="try"><b>Try it in 20 seconds</b>Tap <b style="display:inline">See a sample trial</b> in the app. You'll meet a customer on Day 52 whose routine slipped in the quiet phase. Drag the day slider to 90 and watch the verdict change.</div>
+    <p class="fine">Concept prototype by Nadimpalli V L N Raju, built with Claude. Not an official Be Bodywise app. General guidance, not medical advice. Data stays on the device.</p>
+  </section>
+  <div class="phone"><div class="app" id="app">
+    <div class="top" id="top"></div>
+    <div id="demo"></div>
+    <div class="scroll" id="scr"></div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    <div class="sheetw" id="sheetw"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+    <canvas id="fx"></canvas>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div></div>
+</div>
+<script>
+{
+const KEY='fairtrial.v2',TRIAL=84,NEED=.7,DAY=864e5;
+const I={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+ path:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>',
+ scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ arrows:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>',
+ drop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 12h8"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg>',
+ arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+};
+const P={
+ gummies:{name:'Hair Gummies',kind:'Daily supplement',verb:'Take today’s gummies',done:'Taken today',dose:'2 gummies',c1:'#ffb3c7',c2:'#d6336c',wash:'Good day for your progress photo: same spot and light, once your hair is fully dry.',tip:'Keep the jar next to your toothbrush. Habits stick when they ride on one you already have.',miss:'Just take your usual dose today. Don’t double up to catch up, unless your pack says otherwise.'},
+ serum:{name:'Hair Growth Serum',kind:'Scalp serum',verb:'Apply today’s serum',done:'Applied today',dose:'1 dropper',c1:'#d9c6ff',c2:'#8e5bd9',wash:'Apply your serum after washing, once your scalp is dry, so washing becomes the cue that keeps the habit going. Also a good day for your progress photo.',tip:'Part your hair in sections and apply to the scalp, not the lengths. More serum won’t work faster.',miss:'Apply your usual amount today. Extra product won’t make up for missed days.'},
+ rollon:{name:'Hair Growth Roll-on',kind:'Targeted roll-on',verb:'Roll on today',done:'Applied today',dose:'Thin layer on thinning areas',c1:'#ffd1b3',c2:'#e0703a',wash:'Roll on after washing, once your scalp is dry, so washing becomes the cue that keeps the habit going. Also a good day for your progress photo.',tip:'Roll along partings and thinning spots on a clean, dry scalp, then massage in for a minute.',miss:'Apply as usual today. No need to apply extra.'}
+};
+const ST=[
+ {from:1,to:14,name:'Setting the habit',when:'Days 1–14',normal:'No visible change. Nothing about hair moves this fast.',focus:'Same time every day. Take your Day 1 photo; it becomes your baseline.',g:['#ff7aa2','#d6336c']},
+ {from:15,to:42,name:'The quiet phase',when:'Days 15–42',normal:'Still nothing visible for most people. New growth is real, just too short to see.',focus:'This is when routines slip. Showing up matters more than anything you can see.',g:['#b48cff','#7a4fd0']},
+ {from:43,to:84,name:'Early signs',when:'Days 43–84',normal:'Some notice less hair in the comb or fine new hairs at the parting. Others don’t yet. Both are normal.',focus:'Compare photos, not memories. Do your Day 60 check-in.',g:['#ff9d7a','#d6336c']},
+ {from:85,to:999,name:'Fair verdict',when:'Day 85 onwards',normal:'Used on 70% of days or more? You’ve given it a fair trial.',focus:'Judge with your photos and check-ins, then decide with evidence.',g:['#3a1d33','#8e2b55']}
+];
+const Q=[['shed','Hair fall in your comb or shower','A lot','Very little'],['feel','How your hair feels','Thin','Fuller'],['baby','Fine new hairs at the parting','None','Lots']];
+const MAP=[['Nobody tells them how long results take','Week-by-week stories of what’s normal'],['Daily use slips and they lose track','One-tap logging, a catch-up plan after missed days, breaks that pause the clock'],['Slow change is invisible in the mirror','Photo check-ins with a before/after slider'],['Doubt lands at the reorder','An honest verdict: too early, not used enough, or working']];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(s,n)=>iso(new Date(parse(s).getTime()+n*DAY+12*36e5));
+const fmt=s=>parse(s).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+let S=null,mem=null,ob={step:0,product:'gummies'},sheetState={};
+const $=id=>document.getElementById(id);
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return mem}}
+function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage is off in this browser, so changes last until you close the page.')}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+const todayIso=()=>S&&S.sample?addD(S.start,S.simDay-1):iso(new Date());
+const dayN=()=>Math.max(1,Math.floor((parse(todayIso())-parse(S.start))/DAY)+1);
+const taken=i=>!!S.log[addD(S.start,i-1)];
+function brkAt(dt){return (S.breaks||[]).find(b=>dt>=b.from&&(!b.to||dt<=b.to))}
+const isBrk=i=>!taken(i)&&!!brkAt(addD(S.start,i-1));
+function stats(){const n=dayN();let t=0,a=0;for(let i=1;i<=n;i++){if(taken(i))t++;if(!isBrk(i))a++}
+  const den=Math.max(1,a-(!taken(n)&&!isBrk(n)?1:0));let miss=0,gap=null;for(let i=n-1;i>=1&&!taken(i)&&!isBrk(i);i--){miss++;gap=i}
+  const cur=brkAt(todayIso()),onBreak=!!(cur&&!cur.to)&&!taken(n),cons=(a<=1&&!taken(n))?0:Math.min(1,t/den);
+  const catchUp=cons>=NEED?0:Math.max(1,Math.ceil((NEED*den-t)/(1-NEED)));
+  return{n,a:Math.max(1,a),t,den,cons,miss,gap,brk:n-a,onBreak,cur,catchUp}}
+const verdictDate=()=>{const st=stats();return addD(todayIso(),Math.max(0,TRIAL-st.a))};
+function fairList(){const st=stats(),ch=checks(),l=ch[ch.length-1],ph=k=>(S.photos&&S.photos['d'+k])||(S.sample&&dayN()>=k);
+  return[{ok:st.a>=TRIAL,t:`Used for ${TRIAL} days`,d:`${Math.min(st.a,TRIAL)} of ${TRIAL} days${st.brk?` · ${st.brk} break day${st.brk>1?'s':''} not counted`:''}${st.a<TRIAL?` · around ${fmt(verdictDate())}`:''}`},
+   {ok:st.cons>=NEED,t:'Used on 70% of days or more',d:st.cons>=NEED?`${Math.round(st.cons*100)}% so far`:`${Math.round(st.cons*100)}% so far · use it daily for the next ${st.catchUp} days to get there`},
+   {ok:ch.length>=2&&l.day>=60,t:'Check-ins to compare',d:`A starting check-in and one after Day 60 · ${ch.length} done`},
+   {ok:ph(1)&&(ph(60)||ph(90)),t:'Before and after photos',d:'Day 1 and Day 60 or 90',opt:true}]}
+const checks=()=>(S.checks||[]).filter(c=>c.day<=dayN()).sort((a,b)=>a.day-b.day);
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WORDER=[1,2,3,4,5,6,0];
+const isWash=dt=>!!(S&&S.wash&&S.wash.includes(parse(dt).getDay()));
+function nextWash(){if(!S.wash||!S.wash.length)return null;for(let i=0;i<8;i++){const d=addD(todayIso(),i);if(isWash(d))return i===0?'today':parse(d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}return null}
+const wdChips=(arr,ctx)=>`<div class="wds">${WORDER.map(w=>`<button type="button" class="wd ${arr.includes(w)?'on':''}" data-w="${w}" data-ctx="${ctx}" aria-pressed="${arr.includes(w)}">${WD[w].slice(0,2)}</button>`).join('')}</div>`;
+const score=c=>c.shed+c.feel+c.baby;
+const stageOf=n=>ST.find(s=>n>=s.from&&n<=s.to);
+function verdict(){
+  const st=stats(),{a,cons,catchUp}=st,ch=checks(),f=ch[0],l=ch[ch.length-1],d=f&&l&&l!==f?score(l)-score(f):null,pc=Math.round(cons*100),L=fairList(),met=L.filter(x=>!x.opt&&x.ok).length;
+  if(st.onBreak)return{k:'wait',i:'pause',t:'Your trial is paused',s:`On a break since ${fmt(st.cur.from)}. Break days don’t count for or against you. Resume when you’re back.`,met};
+  if(a<=14)return{k:'wait',i:'clock',t:'Too early to judge, and that’s normal',s:`Day ${a} of ${TRIAL}. Right now the only job is building the habit.`,met};
+  if(cons<NEED)return{k:'low',i:'alert',t:'Not used enough to judge yet',s:`Used on ${pc}% of days; a fair trial needs 70%. Below that, “not working” and “not used enough” look the same. Use it daily for the next ${catchUp} days to get back on track.`,met};
+  if(a<TRIAL)return{k:'wait',i:'clock',t:a<43?'Too early to judge, and that’s normal':'On track. Early signs can start now',s:`You’re consistent (${pc}%), but hair needs ${TRIAL} days of use. ${TRIAL-a} days to go, around ${fmt(verdictDate())}.`,met};
+  if(d===null||l.day<60)return{k:'wait',i:'clock',t:'Fair trial complete. Add a check-in',s:'You’ve put in the time and the consistency. One 30-second check-in tells you the result.',met};
+  if(d>=2)return{k:'good',i:'check',t:'It’s working for you',s:`A fair trial (${pc}% over ${a} days), and your check-ins rose ${d} points since Day ${f.day}. Worth continuing.`,met};
+  return{k:'low',i:'alert',t:'A fair trial, with little change',s:`You used it on ${pc}% of days for ${a} days, but your check-ins barely moved. Talk to a dermatologist before buying more.`,met};
+}
+function ringsSvg(){
+  const{a:n,cons}=stats(),tp=Math.min(1,n/TRIAL),R1=110,R2=86,C1=2*Math.PI*R1,C2=2*Math.PI*R2,tick=2*Math.PI*NEED-Math.PI/2;
+  return `<svg class="rings" viewBox="0 0 250 250" role="img" aria-label="Time given ${Math.round(tp*100)} percent, consistency ${Math.round(cons*100)} percent">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa2"/><stop offset="1" style="stop-color:var(--brand)"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7a8ff"/><stop offset="1" style="stop-color:var(--brand-2)"/></linearGradient></defs>
+  <g transform="rotate(-90 125 125)"><circle cx="125" cy="125" r="${R1}" stroke="var(--blush2)" stroke-width="18"/><circle cx="125" cy="125" r="${R1}" stroke="url(#g1)" stroke-width="18" stroke-dasharray="${C1}" stroke-dashoffset="${C1*(1-tp)}"/>
+  <circle cx="125" cy="125" r="${R2}" stroke="var(--lav2)" stroke-width="18"/><circle cx="125" cy="125" r="${R2}" stroke="url(#g2)" stroke-width="18" stroke-dasharray="${C2}" stroke-dashoffset="${C2*(1-cons)}"/></g>
+  <circle cx="${125+R2*Math.cos(tick)}" cy="${125+R2*Math.sin(tick)}" r="4" fill="var(--ink)"/></svg>`;
+}
+function jar(k,sz=64){const p=P[k];return `<svg class="jar" viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="${p.c1}" opacity=".35"/>${k==='gummies'?`<rect x="18" y="22" width="28" height="30" rx="8" fill="${p.c2}"/><rect x="20" y="14" width="24" height="10" rx="3" fill="#1d1419"/><rect x="22" y="31" width="20" height="12" rx="3" fill="#fff" opacity=".85"/><circle cx="27" cy="37" r="2.4" fill="${p.c1}"/><circle cx="33" cy="37" r="2.4" fill="${p.c1}"/><circle cx="39" cy="37" r="2.4" fill="${p.c1}"/>`:k==='serum'?`<rect x="22" y="26" width="20" height="28" rx="5" fill="${p.c2}"/><rect x="26" y="16" width="12" height="11" rx="2" fill="#1d1419"/><ellipse cx="32" cy="14" rx="5" ry="4" fill="#1d1419"/><rect x="25" y="33" width="14" height="10" rx="2" fill="#fff" opacity=".85"/>`:`<rect x="22" y="20" width="20" height="34" rx="9" fill="${p.c2}"/><circle cx="32" cy="17" r="7" fill="#1d1419"/><circle cx="30" cy="15" r="2" fill="#fff" opacity=".6"/><rect x="25" y="32" width="14" height="10" rx="2" fill="#fff" opacity=".85"/>`}</svg>`}
+function art(d,id){
+  const idx=[1,30,60,90].indexOf(d),w=[38,35,28,22][idx<0?1:idx],k=[0,4,12,22][idx<0?1:idx];let s=d*97+3;const r=()=>(s=s*16807%2147483647)/2147483647;
+  let st='';for(let i=0;i<46;i++){const x=r()*300,side=x<150?-1:1;st+=`<path d="M${x} -10 Q${x+side*30} 200 ${x+side*(40+r()*30)} 410" stroke="${r()<.5?'#5a3626':'#3a2118'}" stroke-width="${1.5+r()*2}" fill="none" opacity=".7"/>`}
+  let bb='';for(let i=0;i<k;i++){const y=20+r()*360,x=150+(r()-.5)*w*.9;bb+=`<path d="M${x} ${y} l${(r()-.5)*8} ${-6-r()*8}" stroke="#4a2a1c" stroke-width="1.6" stroke-linecap="round"/>`}
+  return `<svg class="art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="h${id}" x1="0" x2="1"><stop offset="0" stop-color="#2b1810"/><stop offset=".5" stop-color="#4a2c1e"/><stop offset="1" stop-color="#2b1810"/></linearGradient><linearGradient id="k${id}" x1="0" x2="1"><stop offset="0" stop-color="#c98d72"/><stop offset=".5" stop-color="#e9b79c"/><stop offset="1" stop-color="#c98d72"/></linearGradient></defs><rect width="300" height="400" fill="url(#h${id})"/>${st}<path d="M${150-w*.35} 0 L${150+w*.35} 0 L${150+w/2} 400 L${150-w/2} 400Z" fill="url(#k${id})"/>${bb}</svg>`;
+}
+function storyArt(i){
+  let s='';for(let k=0;k<=i;k++){const x=70+k*55,h=30+k*22+i*6;s+=`<path d="M${x} 150 C${x-8} ${150-h*.5} ${x+12} ${150-h*.7} ${x+4} ${150-h}" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="${.55+k*.15}"/>`}
+  return `<svg viewBox="0 0 330 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="165" cy="150" rx="150" ry="18" fill="#fff" opacity=".18"/>${s}</svg>`;
+}
+/* ---------- views ---------- */
+function vHome(){
+  const p=P[S.product],st=stats(),v=verdict(),done=taken(st.n),sg=stageOf(st.a),si=ST.indexOf(sg);
+  const wkStart=st.n-((st.n-1)%7);let wk='';for(let i=0;i<7;i++){const d=wkStart+i,dt=addD(S.start,d-1),c=d>st.n?'fu':taken(d)?'t':isBrk(d)?'br':'';wk+=`<div><span>${parse(dt).toLocaleDateString('en-IN',{weekday:'narrow'})}</span><div class="dot ${c} ${d===st.n?'today':''}">${c==='t'?I.check:''}</div><em>${isWash(dt)?'Wash':''}</em></div>`}
+  const wkCount=[...Array(7)].filter((_,i)=>wkStart+i<=st.n&&taken(wkStart+i)).length;
+  return `<div class="hero">${ringsSvg()}<div class="center"><small>Day</small><b>${st.a}</b><small>of ${TRIAL}</small></div></div>
+  <div class="keys"><span><i style="background:var(--brand)"></i>Time given ${Math.round(Math.min(1,st.a/TRIAL)*100)}%</span><span><i style="background:var(--brand-2)"></i>Consistency ${Math.round(st.cons*100)}%</span></div>${st.brk?`<p class="mini" style="margin-top:6px">${st.brk} break day${st.brk>1?'s':''} not counted</p>`:''}
+  ${st.onBreak?`<div class="paused"><b>On a break since ${fmt(st.cur.from)}</b><p class="sub" style="margin-top:4px">${esc(st.cur.why||'Break')}. These days don’t count for or against your trial.</p><button class="btn" id="resume" style="margin-top:12px">I’m back, resume my trial</button></div>`:`<button class="cta ${done?'done':''}" id="dose" aria-pressed="${done}">${done?I.check:''}<span>${done?p.done:p.verb}<small>${done?'Tap to undo':esc(S.dose)}</small></span></button>`}
+  ${!st.onBreak&&!done?missHtml(st,p):''}
+  ${isWash(todayIso())?`<div class="wash"><span class="ico">${I.drop}</span><span><b>It’s a wash day</b>${p.wash}</span></div>`:''}
+  ${st.onBreak?'':`<a class="verdict v-${v.k}" href="#verdict"><span class="ico">${I[v.i]}</span><span><b>${esc(v.t)}</b><p>${esc(v.s)}</p></span></a>`}
+  <div class="card"><div class="row"><span class="h">This week</span><span class="chip">${wkCount} of 7 days</span></div><div class="week">${wk}</div><p class="sub" style="margin-top:10px">Aim for 5 or more a week. A missed day doesn’t break anything; quitting does.</p>${st.onBreak?'':'<button class="linkbtn" id="brk">Travelling or unwell? Take a break</button>'}</div>
+  <a class="card story-peek" href="#journey" style="display:grid"><div class="art" style="background:linear-gradient(160deg,${sg.g[0]},${sg.g[1]})">${storyArt(si)}</div><div><span class="chip">${sg.when}</span><div class="h" style="margin-top:6px">${sg.name}</div><p class="sub">${sg.normal}</p></div></a>
+  <div class="card grow"><div><div class="sub">Why you can’t see it yet</div><b>≈ ${(st.n*.035).toFixed(1)} cm</b><p class="sub" style="margin-top:6px">That’s roughly how much hair grows in ${st.n} days (about 1 cm a month). New hairs start short and fine, so the mirror misses them. Photos don’t.</p></div>${growSvg(st.n)}</div>
+  <div class="card"><div class="h">Tip for ${esc(p.name)}</div><p class="sub" style="margin-top:4px">${p.tip}</p><a class="btn ghost" style="display:flex;align-items:center;justify-content:center;margin-top:12px;text-decoration:none;font-size:15px;min-height:46px" href="${gcal()}" target="_blank" rel="noopener">Add a daily reminder to Google Calendar</a></div>`;
+}
+function missHtml(st,p){const m=st.miss;if(!m)return'';
+  if(m<=2)return `<div class="nudge"><b>Missed ${m===1?'yesterday':'2 days'}?</b> ${p.miss} Nothing resets.</div>`;
+  if(m<=6)return `<div class="nudge"><b>${m} days off?</b> A few days won’t undo your progress. Pick up today with your usual dose${S.product==='gummies'?', no doubling up':''}.${st.cons<NEED?` Use it daily for the next ${st.catchUp} days to get back to 70%.`:''}</div>`;
+  return `<div class="nudge"><b>${m} days off.</b> Hair products need steady use, so a long gap slows things down. If you were travelling or unwell, mark it as a break: those days won’t count against you, and your verdict date moves later. Otherwise, just start again today.<br><button class="linkbtn" id="gapBrk">Mark those ${m} days as a break</button></div>`}
+function growSvg(n){const H=110,cm=Math.min(n*.035,4),y=H-8-(cm/4)*(H-16);return `<svg viewBox="0 0 64 ${H}" aria-hidden="true">${[0,1,2,3,4].map(c=>{const t=H-8-(c/4)*(H-16);return `<line x1="40" x2="46" y1="${t}" y2="${t}" stroke="currentColor" opacity=".35"/><text x="50" y="${t+4}" font-size="10" fill="currentColor" opacity=".55">${c}</text>`}).join('')}<path d="M22 ${H-8} C16 ${(H+y)/2} 30 ${(H+y)/2} 24 ${y}" stroke="var(--brand)" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="${H-7}" rx="14" ry="4" fill="var(--blush2)"/></svg>`}
+function gcal(){const p=P[S.product],d=iso(new Date()).replace(/-/g,''),t=(S.time||'09:00').replace(':','');return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(p.verb+' ('+S.dose+')')}&details=${encodeURIComponent('Fair Trial reminder. Consistency is what makes your 12-week trial fair.')}&dates=${d}T${t}00/${d}T${t}00&ctz=Asia/Kolkata&recur=${encodeURIComponent('RRULE:FREQ=DAILY;COUNT=90')}`}
+function vJourney(){
+  const n=dayN(),cur=ST.indexOf(stageOf(stats().a));let cal='';
+  for(let w=0;w<13;w++){cal+=`<span class="wk">W${w+1}</span>`;for(let d=1;d<=7;d++){const i=w*7+d,c=i>n?'fu':taken(i)?'t':isBrk(i)?'br':'';cal+=`<button class="cell ${c} ${i===n?'today':''}" data-i="${i}" ${i>n?'disabled tabindex="-1"':''} aria-label="Day ${i}: ${c==='t'?'used':c==='fu'?'upcoming':c==='br'?'break':'not logged'}">${i}</button>`}}
+  return `<h1 style="font-size:26px;font-weight:800;margin-top:4px">What to expect</h1><p class="sub">Swipe through your 12 weeks. Results vary; this sets expectations, it isn’t a promise.</p>
+  <div class="stories" id="stories" tabindex="0" aria-label="Stages">${ST.map((s,i)=>`<article class="story" style="background:linear-gradient(165deg,${s.g[0]},${s.g[1]})"><div class="segs">${ST.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>${i===cur?'<span class="here">You are here</span>':''}<div class="art">${storyArt(i)}</div><span class="when">${s.when}</span><h2>${s.name}</h2><p><b>What’s normal</b>${s.normal}</p><p><b>What to focus on</b>${s.focus}</p></article>`).join('')}</div>
+  <div class="snav"><button class="pbtn" id="sp">Previous</button><button class="pbtn" id="sn">Next</button></div>
+  <div class="card"><div class="row"><span class="h">Your 12 weeks</span><span class="chip">${stats().t} days used</span></div><p class="sub">Forgot to log? Tap any past day.</p><div class="cal">${cal}</div><div class="legend"><span><i style="background:var(--brand)"></i>Used</span><span><i style="background:var(--blush2)"></i>Not logged</span><span><i style="background:repeating-linear-gradient(45deg,var(--lav2) 0 3px,transparent 3px 6px);border:1px solid var(--lav2)"></i>Break</span></div></div>
+  <div class="card faq"><div class="h" style="border:0;padding:0 0 4px">Missed days and changes</div>
+   <div><b>Missed 1 or 2 days</b>Carry on with your usual dose. Don’t double up. Nothing resets.</div>
+   <div><b>Missed 3 to 6 days</b>Pick up today. Your consistency dips a little, and the app shows how many steady days bring it back above 70%.</div>
+   <div><b>Missed a week or more</b>If you were travelling or unwell, mark it as a break. Break days don’t count for or against you, and your verdict date moves later.</div>
+   <div><b>Changed your routine</b>New reminder time or wash days? Update them in Settings. Your trial carries on.</div>
+   <div><b>Switched to another product</b>That’s a new trial. Start over in Settings, so the verdict is about one product.</div></div>`;
+}
+function vProgress(){
+  const n=dayN(),ch=checks(),D=[1,30,60,90];
+  const has=d=>(S.photos&&S.photos['d'+d])||(S.sample&&n>=d);
+  const pic=(d,id)=>S.photos&&S.photos['d'+d]?`<img src="${S.photos['d'+d]}" alt="Day ${d} photo">`:art(d,id);
+  const shots=D.filter(has),a=shots[0],b=shots[shots.length-1];
+  const slots=D.map(d=>has(d)?`<div class="slot has">${pic(d,'s'+d)}<span class="cap">Day ${d}</span></div>`:`<div class="slot">${n>=d-3?`<label for="ph${d}">${I.plus}Day ${d}</label><input type="file" accept="image/*" id="ph${d}" data-d="${d}">`:`<span>Day ${d}<br>opens ${fmt(addD(S.start,d-4))}</span>`}</div>`).join('');
+  const mx=15;
+  return `<h1 style="font-size:26px;font-weight:800;margin-top:4px">Progress</h1><p class="sub">Same spot, same light, dry hair, same parting.${nextWash()?` Best taken on a wash day: your next one is ${nextWash()}.`:''}</p>
+  ${a&&b&&a!==b?`<div class="ba" id="ba" style="--x:50%"><div class="r">${pic(b,'b')}</div><div class="l">${pic(a,'a')}</div><span class="tag" style="left:10px">Day ${a}</span><span class="tag" style="right:10px">Day ${b}</span><div class="bar"></div><div class="knob">${I.arrows}</div><input type="range" min="0" max="100" value="50" id="baR" aria-label="Compare Day ${a} and Day ${b}"></div>${S.sample&&!(S.photos&&S.photos['d'+a])?'<p class="mini">Sample illustrations. Your own photos appear here.</p>':''}`:`<div class="card"><div class="h">Your before and after</div><p class="sub">Add your Day 1 photo now. By Day 30 you can drag between them.</p></div>`}
+  <div class="card"><div class="h">Photo check-ins</div><div class="slots">${slots}</div></div>
+  <div class="card"><div class="row"><span class="h">How you’re feeling</span><button class="chip" id="openCk" style="min-height:36px">${I.plus.replace('<svg','<svg width="14" height="14"')} Check in</button></div>
+   ${ch.length?`<div class="spark">${ch.map(c=>`<div><b>${score(c)}</b><i style="height:${score(c)/mx*100}%"></i>Day ${c.day}</div>`).join('')}</div><p class="sub" style="margin-top:8px">Score out of 15: hair fall, how it feels, new hairs.</p>`:'<p class="sub" style="margin-top:6px">No check-ins yet. Your first becomes the baseline.</p>'}</div>`;
+}
+function vVerdict(){
+  const st=stats(),v=verdict(),ch=checks(),run=S.pack>0?Math.ceil(S.pack/Math.max(1,S.perDay)):null,max=100;
+  const pos=x=>Math.min(100,x/max*100);
+  return `<h1 style="font-size:26px;font-weight:800;margin-top:4px">Is it working?</h1><p class="sub">Separating “not working” from “not used enough” and “too early”.</p>
+  <div class="verdict v-${v.k}" style="padding:20px"><span class="ico" style="width:52px;height:52px">${I[v.i]}</span><span><b style="font-size:20px">${esc(v.t)}</b><p style="font-size:15px">${esc(v.s)}</p></span></div>
+  <div class="card"><div class="h">Fair trial checklist</div><p class="sub">A verdict is only fair once the first three are ticked.</p><div class="cl">${fairList().map(x=>`<div><span class="tk ${x.ok?'y':''}">${x.ok?I.check:I.x}</span><span><b>${x.t}${x.opt?'<em>Recommended</em>':''}</b><small>${esc(x.d)}</small></span></div>`).join('')}</div>
+   <p class="sumline">${v.met===3?'Fair trial complete.':`${v.met} of 3 conditions met.`} ${ch.length>1?`Check-ins ${score(ch[ch.length-1])-score(ch[0])>=0?'up':'down'} ${Math.abs(score(ch[ch.length-1])-score(ch[0]))} point${Math.abs(score(ch[ch.length-1])-score(ch[0]))===1?'':'s'} since Day ${ch[0].day}.`:''}</p></div>
+  <div class="card"><div class="h">When to decide</div>
+   <div class="tl"><div class="ln"></div><div class="fill" style="width:${pos(st.a)}%"></div>
+    ${run&&run<TRIAL?`<span class="pin" style="left:${pos(run)}%;color:var(--amb)">Pack runs out<br>Day ${run}</span>`:''}
+    <span class="pin" style="left:${pos(TRIAL)}%;color:var(--ok)">Fair verdict<br>Day ${TRIAL}</span>
+    <span class="pin bot" style="left:${pos(Math.min(st.a,max))}%;color:var(--brand)">Today</span></div>
+   <p class="sub" style="margin-top:14px">${run&&run<TRIAL?`Your pack lasts about ${run} days, so the first reorder decision arrives ${run<43?'in the quiet phase':'before the trial ends'}, well before a fair verdict. If you’ve been consistent, reorder to finish the trial.`:`The fairest time to decide is after Day ${TRIAL}, with at least 70% consistency.`}</p></div>
+  <div class="card rules"><div class="h" style="margin-bottom:4px">How the verdict works</div>
+   <div><span>Before Day 84</span><span>Too early. No visible change is expected.</span></div>
+   <div><span>Used on under 70% of days</span><span>Not used enough to judge.</span></div>
+   <div><span>Day 84+, consistent, check-ins up</span><span>It’s working. Worth continuing.</span></div>
+   <div><span>Day 84+, consistent, no change</span><span>Talk to a dermatologist before buying more.</span></div></div>
+  <p class="mini">Fair Trial will sometimes tell you not to reorder. Trust is worth more than one extra order.<br>General guidance, not medical advice. Follow your pack. See a dermatologist for sudden or patchy hair loss.</p>`;
+}
+function vOnboard(){
+  const steps=3,s=ob.step;
+  let body='';
+  if(s===0)body=`<h1>Is it working, or is it too early?</h1><p class="sub">Hair products take about 12 weeks. Fair Trial helps you give yours a fair chance, then tells you honestly how it’s going.</p>
+   <div class="picks">${Object.entries(P).map(([k,p])=>`<button class="pick ${ob.product===k?'on':''}" data-p="${k}">${jar(k)}<span><b>${p.name}</b><span class="sub">${p.kind}</span></span><span class="rad"></span></button>`).join('')}</div>`;
+  if(s===1)body=`<h1>When did you start?</h1><p class="sub">Starting today is fine too.</p>
+   <label class="fld">Start date<input type="date" id="oStart" value="${ob.start||iso(new Date())}" max="${iso(new Date())}"></label>
+   <label class="fld">Daily reminder time<input type="time" id="oTime" value="${ob.time||'09:00'}"></label>
+   <div class="fld">Your usual hair-wash days <span class="sub" style="font-weight:400">Optional. We’ll use them as cues for applying and for photos.</span>${wdChips(ob.wash||[],'ob')}</div>`;
+  if(s===2)body=`<h1>Check your pack</h1><p class="sub">So your guidance matches your product.</p>
+   <label class="fld">Dose per day<input id="oDose" maxlength="40" value="${esc(ob.dose||'')}" placeholder="${esc(P[ob.product].dose)}"></label>
+   <div class="duo"><label class="fld">Doses in a pack<input type="number" id="oPack" min="1" max="365" value="${ob.pack||30}"></label><label class="fld">Doses per day<input type="number" id="oPer" min="1" max="6" value="${ob.perDay||1}"></label></div>`;
+  return `<div class="ob"><div class="obbar"><i style="width:${(s+1)/steps*100}%"></i></div>${body}
+   <div class="obnav"><button class="btn" id="obNext">${s<steps-1?'Continue':'Start my fair trial'}</button>${s>0?'<button class="btn ghost" id="obBack">Back</button>':''}</div>
+   ${s===0?`<div class="sample"><b>Just looking?</b> Meet a customer 52 days into her trial, then drag the slider to watch her verdict change.<br><button id="loadS">See a sample trial ${I.arrow.replace('<svg','<svg width="16" height="16" style="vertical-align:-3px"')}</button></div>`:''}</div>`;
+}
+/* ---------- render ---------- */
+const TABS=[['home','Today','home'],['journey','Journey','path'],['progress','Progress','cam'],['verdict','Verdict','scale']];
+function render(keepDemo){
+  const h=(location.hash||'#home').slice(1);
+  if(!S){$('top').innerHTML=`<div class="hello">Fair Trial<b>Welcome</b></div><button class="ibtn" id="info" aria-label="About this prototype">${I.alert}</button>`;$('demo').innerHTML='';$('tabs').style.display='none';$('scr').innerHTML=vOnboard();return}
+  $('tabs').style.display='';
+  const p=P[S.product],hr=new Date().getHours();
+  $('top').innerHTML=`<div class="hello">${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}<b>${esc(p.name)}</b></div><div style="display:flex;gap:8px"><button class="ibtn" id="info" aria-label="About this prototype">${I.alert}</button><button class="ibtn" id="gear" aria-label="Settings">${I.gear}</button></div>`;
+  if(!keepDemo)$('demo').innerHTML=S.sample?`<div class="demo"><span>Sample</span><input type="range" id="sim" min="1" max="100" value="${S.simDay}" aria-label="Pretend today is day"><b id="simv">Day ${S.simDay}</b><button id="exitS">Exit</button></div>`:'';
+  $('tabs').innerHTML=TABS.map(([k,l,ic])=>`<a href="#${k}" class="${k===h||(!TABS.some(t=>t[0]===h)&&k==='home')?'on':''}">${I[ic]}${l}</a>`).join('');
+  const top=$('scr').scrollTop,same=render.last===h;render.last=h;
+  $('scr').innerHTML=h==='journey'?vJourney():h==='progress'?vProgress():h==='verdict'?vVerdict():vHome();
+  if(same)$('scr').scrollTop=top;else $('scr').scrollTop=0;
+  if(h==='journey'){const sc=$('stories'),cur=ST.indexOf(stageOf(dayN()));sc.style.scrollBehavior='auto';sc.scrollLeft=cur*(sc.clientWidth+12);sc.style.scrollBehavior=''}
+}
+function mapPanel(){$('map').innerHTML=MAP.map(([a,b])=>`<div><i>${a}</i>${I.arrow}<span>${b}</span></div>`).join('')}
+function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('sheetw').classList.add('on')}
+function closeSheet(){$('sheetw').classList.remove('on')}
+function ckSheet(){sheetState={};openSheet(`<h2 style="font-size:24px;font-weight:800">Day ${dayN()} check-in</h2><p class="sub">Thirty seconds. Best around Day 1, 30, 60 and 90.</p>${Q.map(([k,l,lo,hi])=>`<div class="q"><b>${l}</b><div class="opts">${[1,2,3,4,5].map(v=>`<button data-q="${k}" data-v="${v}" aria-label="${l}: ${v}">${v}</button>`).join('')}</div><div class="ends"><span>${lo}</span><span>${hi}</span></div></div>`).join('')}<button class="btn" id="saveCk" style="margin-top:20px">Save check-in</button>`)}
+function infoSheet(){openSheet(`<h2 style="font-size:22px;font-weight:800">About Fair Trial</h2><p class="sub" style="margin-top:6px">A concept for Be Bodywise hair customers, built for the Mosaic Fellowship Builder Challenge from 10 customer conversations. 3 of 4 hair customers couldn’t tell if their product was working; 2 started doubting the reorder.</p><p class="sub" style="margin-top:8px">After testing it with 3 of those customers, wash days were added to the routine at their request.</p><div class="map" style="margin-top:14px">${MAP.map(([a,b])=>`<div><i>${a}</i>${I.arrow}<span>${b}</span></div>`).join('')}</div><p class="mini">Concept prototype by Nadimpalli V L N Raju, built with Claude. Not an official Be Bodywise app. General guidance, not medical advice. Your data stays on this device.</p><button class="btn ghost" id="closeS" style="margin-top:14px">Close</button>`)}
+function setSheet(){sheetState={wash:[...(S.wash||[])]};openSheet(`<h2 style="font-size:22px;font-weight:800">Settings</h2>
+  <label class="fld">Dose per day<input id="eDose" maxlength="40" value="${esc(S.dose)}"></label>
+  <div class="duo"><label class="fld">Doses in a pack<input type="number" id="ePack" min="1" max="365" value="${S.pack||30}"></label><label class="fld">Doses per day<input type="number" id="ePer" min="1" max="6" value="${S.perDay||1}"></label></div>
+  <label class="fld">Reminder time<input type="time" id="eTime" value="${S.time||'09:00'}"></label>
+  <div class="fld">Hair-wash days${wdChips(S.wash||[],'set')}</div>
+  <button class="btn" id="saveSet" style="margin-top:18px">Save</button><button class="btn ghost" id="wipe" style="margin-top:10px">${S.sample?'Exit sample':'Start over'}</button>`)}
+function brkSheet(){sheetState={why:'Travelling'};openSheet(`<h2 style="font-size:22px;font-weight:800">Take a break</h2><p class="sub" style="margin-top:6px">Life happens. While you’re on a break, days don’t count for or against your trial, and your verdict date moves later. Breaks are for when you genuinely can’t use the product, not for days you forgot.</p>
+  <div class="fld">Reason<div class="chips">${['Travelling','Unwell','Ran out','Other'].map(r=>`<button type="button" class="${r==='Travelling'?'on':''}" data-why="${r}">${r}</button>`).join('')}</div></div>
+  <button class="btn" id="startBrk" style="margin-top:20px">Start break from today</button><button class="btn ghost" id="closeS" style="margin-top:10px">Cancel</button>`)}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=$('fx'),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);
+  const b=$('dose').getBoundingClientRect(),ox=b.left-r.left+b.width/2,oy=b.top-r.top;
+  const cols=['#d6336c','#ff7aa2','#8e5bd9','#ffd166','#ffb3c7'],ps=Array.from({length:46},()=>({x:ox,y:oy,vx:(Math.random()-.5)*9,vy:-Math.random()*9-4,s:4+Math.random()*5,c:cols[Math.random()*5|0],r:Math.random()*6}));
+  let t=0;const step=()=>{x.clearRect(0,0,r.width,r.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++t<60)requestAnimationFrame(step);else x.clearRect(0,0,r.width,r.height)};step();
+}
+function makeSample(){const start=addD(iso(new Date()),-51),log={};let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=1;i<=100;i++){const p=i<=14?.93:i<=42?.5:.92;if(r()<p)log[addD(start,i-1)]=1}
+  return{product:'gummies',start,dose:'2 gummies',time:'09:00',pack:60,perDay:2,wash:[2,6],breaks:[{from:addD(start,35),to:addD(start,38),why:'Travelling'}],log,sample:true,simDay:52,photos:{},checks:[{day:1,shed:2,feel:2,baby:1},{day:30,shed:2,feel:2,baby:2},{day:60,shed:3,feel:3,baby:3},{day:90,shed:4,feel:3,baby:4}]}}
+function resize(f,cb){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.75))};im.src=fr.result};fr.readAsDataURL(f)}
+function obCollect(){const g=id=>$(id)?$(id).value:null;if(ob.step===1){ob.start=g('oStart')||iso(new Date());ob.time=g('oTime')||'09:00'}if(ob.step===2){ob.dose=(g('oDose')||'').trim();ob.pack=+g('oPack')||30;ob.perDay=Math.max(1,+g('oPer')||1)}}
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(e.target===$('sheetw')){closeSheet();return}
+  const id=t.id;
+  if(t.classList.contains('wd')){const w=+t.dataset.w,arr=t.dataset.ctx==='ob'?(ob.wash=ob.wash||[]):(sheetState.wash=sheetState.wash||[]);const i=arr.indexOf(w);if(i>=0)arr.splice(i,1);else arr.push(w);t.classList.toggle('on');t.setAttribute('aria-pressed',i<0);return}
+  if(t.classList.contains('pick')){ob.product=t.dataset.p;render();return}
+  if(id==='obNext'){obCollect();if(ob.step<2){ob.step++;render()}else{S={product:ob.product,start:ob.start||iso(new Date()),time:ob.time||'09:00',dose:ob.dose||P[ob.product].dose,pack:ob.pack||30,perDay:ob.perDay||1,wash:ob.wash||[],log:{},checks:[],photos:{},sample:false};save();location.hash='home';render();toast('Day 1. Tap the big button when you’ve used it today.')}return}
+  if(id==='obBack'){obCollect();ob.step--;render();return}
+  if(id==='loadS'){S=makeSample();save();location.hash='home';render();toast('Sample: Day 52 of Hair Gummies. Drag the slider above to move through her trial.');return}
+  if(id==='exitS'){S=null;ob={step:0,product:'gummies'};save();location.hash='';render();return}
+  if(t.dataset.why){sheetState.why=t.dataset.why;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return}
+  if(id==='brk'){brkSheet();return}
+  if(id==='startBrk'){S.breaks=(S.breaks||[]).filter(b=>b.to);S.breaks.push({from:todayIso(),to:null,why:sheetState.why||'Break'});save();closeSheet();render();toast('Break started. Your trial is paused.');return}
+  if(id==='resume'){const st=stats(),y=addD(todayIso(),-1);S.breaks=(S.breaks||[]).map(b=>b===st.cur||(!b.to&&b.from===st.cur.from)?{...b,to:y}:b).filter(b=>!b.to||b.to>=b.from);save();render();toast('Welcome back. Your trial picks up where you left off.');return}
+  if(id==='gapBrk'){const st=stats();S.breaks=S.breaks||[];S.breaks.push({from:addD(S.start,st.gap-1),to:addD(todayIso(),-1),why:'Marked later'});save();render();toast(`${st.miss} days marked as a break. Your verdict date moved later.`);return}
+  if(id==='dose'){const k=todayIso();if(S.log[k]){delete S.log[k];save();render()}else{S.log[k]=1;save();render();confetti();try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}const st=stats();toast(st.cons>=NEED?`Logged. ${Math.round(st.cons*100)}% consistency, on track for a fair trial.`:`Logged. ${Math.round(st.cons*100)}% consistency. Every day moves you toward 70%.`)}return}
+  if(t.classList.contains('cell')&&!t.disabled){const k=addD(S.start,+t.dataset.i-1);if(S.log[k])delete S.log[k];else S.log[k]=1;save();render();return}
+  if(id==='sp'||id==='sn'){const sc=$('stories');sc.scrollBy({left:(id==='sn'?1:-1)*(sc.clientWidth+12),behavior:'smooth'});return}
+  if(id==='openCk'){ckSheet();return}
+  if(t.dataset.q){sheetState[t.dataset.q]=+t.dataset.v;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return}
+  if(id==='saveCk'){if(Q.some(([k])=>!sheetState[k])){toast('Answer all three to save.');return}const n=dayN();S.checks=(S.checks||[]).filter(c=>c.day!==n);S.checks.push({day:n,...sheetState});save();closeSheet();render();toast('Check-in saved.');return}
+  if(id==='info'){infoSheet();return}
+  if(id==='gear'){setSheet();return}
+  if(id==='closeS'){closeSheet();return}
+  if(id==='saveSet'){S.dose=$('eDose').value.trim()||S.dose;S.pack=+$('ePack').value||S.pack;S.perDay=Math.max(1,+$('ePer').value||1);S.time=$('eTime').value||S.time;S.wash=sheetState.wash||S.wash||[];save();closeSheet();render();toast('Saved.');return}
+  if(id==='wipe'){if(S.sample||t.dataset.sure){S=null;ob={step:0,product:'gummies'};save();closeSheet();location.hash='';render()}else{t.dataset.sure=1;t.textContent='Tap again to erase everything'}return}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='sim'){S.simDay=+e.target.value;$('simv').textContent='Day '+S.simDay;save();render(true)}
+  if(e.target.id==='baR'){$('ba').style.setProperty('--x',e.target.value+'%')}
+});
+document.addEventListener('change',e=>{const f=e.target;if(f.type==='file'&&f.files[0])resize(f.files[0],u=>{S.photos=S.photos||{};try{S.photos['d'+f.dataset.d]=u;save()}catch(_){}render();toast(`Day ${f.dataset.d} photo saved.`)})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();const sc=$('stories');if(sc&&document.activeElement===sc&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();sc.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(sc.clientWidth+12),behavior:'smooth'})}});
+addEventListener('hashchange',()=>render());
+S=load();mapPanel();render();
+}
+</script>
+</body>
+</html>
